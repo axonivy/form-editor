@@ -3,6 +3,7 @@ import {
   BasicDialogContent,
   BasicDialogHeader,
   BasicField,
+  BrowserDialogContent,
   Button,
   Dialog,
   DialogContent,
@@ -162,7 +163,7 @@ const ExtractComponentDialogContent = ({ data }: { data: Component | ComponentDa
             </DialogTrigger>
           </Flex>
         </BasicField>
-        <DialogContent style={{ height: '80vh' }}>
+        <BrowserDialogContent>
           <BasicDialogHeader
             title={t('dialog.extractComponent.dataClassBrowser.title')}
             description={t('dialog.extractComponent.dataClassBrowser.description')}
@@ -173,7 +174,7 @@ const ExtractComponentDialogContent = ({ data }: { data: Component | ComponentDa
             value={field}
             onChange={setField}
           />
-        </DialogContent>
+        </BrowserDialogContent>
       </Dialog>
       <Message variant='info' message={t('dialog.extractComponent.logicWarning', { component: layoutId })} />
     </BasicDialogContent>

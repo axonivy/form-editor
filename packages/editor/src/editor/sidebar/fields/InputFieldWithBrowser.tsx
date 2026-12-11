@@ -2,9 +2,9 @@ import {
   BasicDialogHeader,
   BasicField,
   BasicInput,
+  BrowserDialogContent,
   Button,
   Dialog,
-  DialogContent,
   DialogTrigger,
   InputBadge,
   InputGroup
@@ -76,8 +76,7 @@ export const InputFieldWithBrowser = ({
           <InputBadge value={value ?? ''} badgeProps={badgeProps} style={{ height: 37 }} />
         )}
       </BasicField>
-      <DialogContent
-        style={{ height: '80vh' }}
+      <BrowserDialogContent
         onCloseAutoFocus={browsers.find(b => b.type === 'LOGIC') ? e => focusBracketContent(e, value, inputRef.current) : undefined}
       >
         <BasicDialogHeader title={t('dialog.propertyContentBrowser.title')} description={t('dialog.propertyContentBrowser.description')} />
@@ -88,7 +87,7 @@ export const InputFieldWithBrowser = ({
           onChange={onBrowserClose ?? onChange}
           selection={selection}
         />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
