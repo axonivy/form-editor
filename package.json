@@ -32,7 +32,7 @@
     "@lerna-lite/cli": "^5.9.0",
     "@lerna-lite/publish": "^5.9.0",
     "@lerna-lite/version": "^5.9.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "eslint-plugin-i18next": "^6.1.5",
     "rimraf": "^6.1.4",
     "typescript": "^5.9.3"
