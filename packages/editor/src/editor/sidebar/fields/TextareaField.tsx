@@ -2,8 +2,8 @@ import {
   BasicDialogHeader,
   BasicField,
   Button,
+  BrowserDialogContent,
   Dialog,
-  DialogContent,
   DialogTrigger,
   Flex,
   InputBadgeArea,
@@ -77,7 +77,7 @@ export const TextareaField = ({ label, value, onChange, message }: TextareaField
           <InputBadgeArea value={value ?? ''} badgeProps={badgeProps} style={{ height: height, minHeight: MINHEIGHT }} />
         )}
       </BasicField>
-      <DialogContent style={{ height: '80vh' }}>
+      <BrowserDialogContent>
         <BasicDialogHeader title={t('dialog.propertyContentBrowser.title')} description={t('dialog.propertyContentBrowser.description')} />
         <Browser
           activeBrowsers={[
@@ -89,7 +89,7 @@ export const TextareaField = ({ label, value, onChange, message }: TextareaField
           onChange={onChange}
           selection={selection}
         />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
