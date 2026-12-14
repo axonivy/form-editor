@@ -91,9 +91,9 @@ test.describe('keyboard', () => {
     await page.keyboard.press('ArrowDown');
     await canvas.expectFormOrder(['Lastname', 'Firstname', 'Address']);
 
-    await page.keyboard.press('ControlOrMeta+z');
+    await page.keyboard.press(browserName === 'webkit' ? 'Meta+z' : 'Control+z');
     await canvas.expectFormOrder(['Firstname', 'Lastname', 'Address']);
-    await page.keyboard.press(browserName === 'webkit' ? 'ControlOrMeta+Shift+z' : 'ControlOrMeta+y');
+    await page.keyboard.press(browserName === 'webkit' ? 'Meta+Shift+z' : 'Control+y');
     await canvas.expectFormOrder(['Lastname', 'Firstname', 'Address']);
   });
 
