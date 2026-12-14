@@ -31,11 +31,11 @@ test('undo/redo', async ({ page, browserName }) => {
   await expect(toolbar.undoButton).toBeEnabled();
   await expect(toolbar.redoButton).toBeDisabled();
 
-  await page.keyboard.press('ControlOrMeta+z');
+  await page.keyboard.press(browserName === 'webkit' ? 'Meta+z' : 'Control+z');
   await expect(toolbar.undoButton).toBeDisabled();
   await expect(toolbar.redoButton).toBeEnabled();
 
-  await page.keyboard.press(browserName === 'webkit' ? 'ControlOrMeta+Shift+z' : 'ControlOrMeta+Y');
+  await page.keyboard.press(browserName === 'webkit' ? 'Meta+Shift+z' : 'Control+y');
   await expect(toolbar.undoButton).toBeEnabled();
   await expect(toolbar.redoButton).toBeDisabled();
 });
