@@ -49,8 +49,7 @@ export const AddCmsQuickFixPopover = ({ value, onChange, selection, inputRef }: 
     }
   );
 
-  const restoreSelection = (e: Event) => {
-    e.preventDefault();
+  const restoreSelection = () => {
     if (inputRef.current && selection) {
       inputRef.current.setSelectionRange(selection.start, selection.end);
       inputRef.current.focus();
@@ -65,12 +64,11 @@ export const AddCmsQuickFixPopover = ({ value, onChange, selection, inputRef }: 
       <PopoverContent
         sideOffset={12}
         collisionPadding={5}
-        onOpenAutoFocus={restoreSelection}
-        onCloseAutoFocus={e => {
-          e.preventDefault();
-          inputRef.current?.focus();
+        initialFocus={() => {
+          restoreSelection();
+          return false;
         }}
-        onFocusOutside={e => e.preventDefault()}
+        finalFocus={inputRef}
       >
         <Flex direction='column' gap={2} alignItems='center'>
           {value.length > 0 &&

@@ -17,7 +17,7 @@ export const Quickbar = () => {
     return null;
   }
   return (
-    <PopoverContent className='quickbar' sideOffset={8} onOpenAutoFocus={e => e.preventDefault()} hideWhenDetached={true}>
+    <PopoverContent className='quickbar' sideOffset={8} initialFocus={false}>
       <Popover open={componentMenu} onOpenChange={change => setComponentMenu(change)}>
         <PopoverAnchor asChild>
           <Flex gap={1}>
