@@ -57,7 +57,16 @@ export const AddCmsQuickFixPopover = ({ value, onChange, selection, inputRef }: 
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(isOpen, eventDetails) => {
+        if (!isOpen && eventDetails.reason === 'focus-out') {
+          eventDetails.cancel();
+          return;
+        }
+        setOpen(isOpen);
+      }}
+    >
       <PopoverTrigger asChild>
         <Button icon={IvyIcons.Cms} aria-label={t('cms.cmsQuickfix')} title={t('cms.cmsQuickfix')} />
       </PopoverTrigger>

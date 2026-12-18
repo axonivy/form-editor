@@ -22,7 +22,11 @@ type SelectFieldProps = {
 
 export const SelectField = ({ options, label, value, onChange, width, message }: SelectFieldProps) => (
   <BasicField label={label} message={message}>
-    <Select value={value} onValueChange={change => onChange(change)}>
+    <Select
+      value={value}
+      items={options.map(option => ({ value: option.value as string, label: option.label }))}
+      onValueChange={change => onChange(change)}
+    >
       <SelectTrigger style={{ whiteSpace: 'nowrap' }}>
         <SelectValue placeholder='Select an option' />
       </SelectTrigger>
