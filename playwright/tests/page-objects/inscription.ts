@@ -298,7 +298,7 @@ export class Input {
   async openQuickfix() {
     await this.page.getByRole('button', { name: 'CMS-Quickfix' }).click();
 
-    const popover = this.page.locator('[role="dialog"][data-state="open"]').nth(1);
+    const popover = this.page.locator('[role="dialog"][data-open]').nth(1);
     await expect(popover).toBeVisible();
 
     const localButton = popover.getByRole('button', { name: 'CMS-Quickfix-local' });
@@ -529,7 +529,7 @@ export class Cell {
   async openQuickfix() {
     await this.page.getByRole('button', { name: 'CMS-Quickfix' }).click();
 
-    const popover = this.page.locator('[role="dialog"][data-state="open"]').nth(1);
+    const popover = this.page.locator('[role="dialog"][data-open]').nth(1);
     await expect(popover).toBeVisible();
 
     const localButton = popover.getByRole('button', { name: 'CMS-Quickfix-local' });

@@ -10,12 +10,16 @@ export const CmsTooltip = ({ text }: { text: string }) => {
   const entries = findCmsEntries(text, cmsItems);
   entries.unshift(text);
 
-  return entries.map(entry => (
-    <span key={entry}>
-      {entry}
-      <br />
+  return (
+    <span role='tooltip'>
+      {entries.map(entry => (
+        <span key={entry}>
+          {entry}
+          <br />
+        </span>
+      ))}
     </span>
-  ));
+  );
 };
 
 export const findCmsEntries = (targetPath: string, cmsTree: Array<ContentObject>) => {

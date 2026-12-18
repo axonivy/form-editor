@@ -77,7 +77,11 @@ export const InputFieldWithBrowser = ({
         )}
       </BasicField>
       <BrowserDialogContent
-        onCloseAutoFocus={browsers.find(b => b.type === 'LOGIC') ? e => focusBracketContent(e, value, inputRef.current) : undefined}
+        finalFocus={
+          browsers.find(b => b.type === 'LOGIC')
+            ? () => (focusBracketContent(value, inputRef.current) ? false : true)
+            : undefined
+        }
       >
         <BasicDialogHeader title={t('dialog.propertyContentBrowser.title')} description={t('dialog.propertyContentBrowser.description')} />
         <Browser

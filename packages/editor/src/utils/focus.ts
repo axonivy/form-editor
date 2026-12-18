@@ -1,12 +1,12 @@
-export const focusBracketContent = (e: Event, value: string, inputElement: HTMLInputElement | null) => {
-  if (inputElement) {
-    const textToSelect = value.match(/\(([^)]+)\)/)?.at(1);
-    if (textToSelect) {
-      e.preventDefault();
-      const startIndex = value.indexOf(textToSelect);
-      const endIndex = startIndex + textToSelect.length;
-      inputElement.focus();
-      inputElement.setSelectionRange(startIndex, endIndex);
-    }
+export const focusBracketContent = (value: string, inputElement: HTMLInputElement | null) => {
+  const textToSelect = value.match(/\(([^)]+)\)/)?.at(1);
+  if (!inputElement || !textToSelect) {
+    return false;
   }
+
+  const startIndex = value.indexOf(textToSelect);
+  const endIndex = startIndex + textToSelect.length;
+  inputElement.focus();
+  inputElement.setSelectionRange(startIndex, endIndex);
+  return true;
 };

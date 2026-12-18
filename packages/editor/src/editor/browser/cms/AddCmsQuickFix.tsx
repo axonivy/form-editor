@@ -49,8 +49,7 @@ export const AddCmsQuickFixPopover = ({ value, onChange, selection, inputRef }: 
     }
   );
 
-  const restoreSelection = (e: Event) => {
-    e.preventDefault();
+  const restoreSelection = () => {
     if (inputRef.current && selection) {
       inputRef.current.setSelectionRange(selection.start, selection.end);
       inputRef.current.focus();
@@ -58,19 +57,27 @@ export const AddCmsQuickFixPopover = ({ value, onChange, selection, inputRef }: 
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(isOpen, eventDetails) => {
+        if (!isOpen && eventDetails.reason === 'focus-out') {
+          eventDetails.cancel();
+          return;
+        }
+        setOpen(isOpen);
+      }}
+    >
       <PopoverTrigger asChild>
         <Button icon={IvyIcons.Cms} aria-label={t('cms.cmsQuickfix')} title={t('cms.cmsQuickfix')} />
       </PopoverTrigger>
       <PopoverContent
         sideOffset={12}
         collisionPadding={5}
-        onOpenAutoFocus={restoreSelection}
-        onCloseAutoFocus={e => {
-          e.preventDefault();
-          inputRef.current?.focus();
+        initialFocus={() => {
+          restoreSelection();
+          return false;
         }}
-        onFocusOutside={e => e.preventDefault()}
+        finalFocus={inputRef}
       >
         <Flex direction='column' gap={2} alignItems='center'>
           {value.length > 0 &&
