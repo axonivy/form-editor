@@ -16,7 +16,7 @@ test('create with workflow buttons', () => {
   const layout = data.components[1] as LayoutConfig;
   expect(layout.type).toEqual('Layout');
   expect(layout.config.components).toHaveLength(2);
-  expect((layout.config.components[0]?.config as Button).action).toEqual('#{ivyWorkflowView.cancel()}');
+  expect((layout.config.components[0]?.config as Button).action).toEqual('#{ivyWorkflowView.cancelToHome()}');
   expect((layout.config.components[0]?.config as Button).type).toEqual('BUTTON');
   expect((layout.config.components[1]?.config as Button).action).toEqual('#{logic.close}');
   expect((layout.config.components[1]?.config as Button).type).toEqual('SUBMIT');

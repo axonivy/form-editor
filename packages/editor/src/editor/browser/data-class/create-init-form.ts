@@ -30,7 +30,7 @@ export const createInitForm = (
         componentType: 'Button',
         create: {
           label: 'Cancel',
-          value: '#{ivyWorkflowView.cancel()}',
+          value: '#{ivyWorkflowView.cancelToHome()}',
           config: { variant: 'SECONDARY', processOnlySelf: true, style: 'FLAT' }
         },
         targetId: layoutId
